@@ -1,0 +1,16 @@
+C:\Users\mobil\Onedrive\Desktop\IS\RobotCleanerSolution\RobotCleaner.Tests\bin\Debug\net9.0\.msCoverageSourceRootsMapping_RobotCleaner.Tests
+C:\Users\mobil\Onedrive\Desktop\IS\RobotCleanerSolution\RobotCleaner.Tests\bin\Debug\net9.0\CoverletSourceRootsMapping_RobotCleaner.Tests
+C:\Users\mobil\Onedrive\Desktop\IS\RobotCleanerSolution\RobotCleaner.Tests\obj\Debug\net9.0\RobotCleaner.Tests.csproj.AssemblyReference.cache
+C:\Users\mobil\Onedrive\Desktop\IS\RobotCleanerSolution\RobotCleaner.Tests\obj\Debug\net9.0\RobotCleaner.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mobil\Onedrive\Desktop\IS\RobotCleanerSolution\RobotCleaner.Tests\obj\Debug\net9.0\RobotCleaner.Tests.AssemblyInfoInputs.cache
+C:\Users\mobil\Onedrive\Desktop\IS\RobotCleanerSolution\RobotCleaner.Tests\obj\Debug\net9.0\RobotCleaner.Tests.AssemblyInfo.cs
+C:\Users\mobil\Onedrive\Desktop\IS\RobotCleanerSolution\RobotCleaner.Tests\obj\Debug\net9.0\RobotCleaner.Tests.csproj.CoreCompileInputs.cache
+C:\Users\mobil\OneDrive\Desktop\IS\Spiral\RobotCleaner.Tests\bin\Debug\net9.0\.msCoverageSourceRootsMapping_RobotCleaner.Tests
+C:\Users\mobil\OneDrive\Desktop\IS\Spiral\RobotCleaner.Tests\bin\Debug\net9.0\CoverletSourceRootsMapping_RobotCleaner.Tests
+C:\Users\mobil\OneDrive\Desktop\IS\Spiral\RobotCleaner.Tests\obj\Debug\net9.0\RobotCleaner.Tests.csproj.AssemblyReference.cache
+C:\Users\mobil\OneDrive\Desktop\IS\Spiral\RobotCleaner.Tests\obj\Debug\net9.0\RobotCleaner.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mobil\OneDrive\Desktop\IS\Spiral\RobotCleaner.Tests\obj\Debug\net9.0\RobotCleaner.Tests.AssemblyInfoInputs.cache
+C:\Users\mobil\OneDrive\Desktop\IS\Spiral\RobotCleaner.Tests\obj\Debug\net9.0\RobotCleaner.Tests.AssemblyInfo.cs
+C:\Users\mobil\OneDrive\Desktop\IS\Spiral\RobotCleaner.Tests\obj\Debug\net9.0\RobotCleaner.Tests.csproj.CoreCompileInputs.cache
+C:\Users\mobil\OneDrive\Desktop\IS\Spiral\RobotCleaner.Tests\obj\Debug\net9.0\RobotCleaner.Tests.gentestingplatformentrypointinputcache.cache
+C:\Users\mobil\OneDrive\Desktop\IS\Spiral\RobotCleaner.Tests\obj\Debug\net9.0\RobotCleaner.Tests.genautoregisteredextensionsinputcache.cache
