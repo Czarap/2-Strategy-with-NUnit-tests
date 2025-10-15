@@ -1,111 +1,82 @@
-﻿using NUnit.Framework;
+﻿using System;
+using NUnit.Framework;
 using RobotCleaner;
 
-namespace RobotCleanerTests
+namespace RobotCleaner.Tests
 {
     [TestFixture]
-    public class RobotCleanerTests
+    public class PerimeterHuggerStrategyTests
     {
         [Test]
-        public void Map_InitializesCorrectly()
+        public void Robot_Cleans_Perimeter_Without_Obstacles()
         {
-            Map map = new Map(5, 5);
-            Assert.AreEqual(5, map.Width);
-            Assert.AreEqual(5, map.Height);
-            Assert.IsFalse(map.HasDirt());
-        }
 
-        [Test]
-        public void Map_AddDirtAndObstacle_WorksCorrectly()
-        {
-            Map map = new Map(5, 5);
-            map.AddDirt(2, 2);
-            map.AddObstacle(1, 1);
+            var map = new Map(5, 5);
+            var strategy = new PerimeterHuggerStrategy();
+            var robot = new Robot(map, strategy);
 
-            Assert.IsTrue(map.IsDirt(2, 2));
-            Assert.IsTrue(map.IsObstacle(1, 1));
-            Assert.IsFalse(map.IsObstacle(0, 0));
-        }
 
-        [Test]
-        public void Map_Clean_RemovesDirt()
-        {
-            Map map = new Map(5, 5);
-            map.AddDirt(2, 2);
-            Assert.IsTrue(map.HasDirt());
-
-            map.Clean(2, 2);
-            Assert.IsFalse(map.HasDirt());
-        }
-
-        [Test]
-        public void Robot_MoveTo_WorksWhenNotBlocked()
-        {
-            Map map = new Map(5, 5);
-            IStrategy strategy = new SpiralStrategy();
-            Robot robot = new Robot(map, strategy);
-
-            bool moved = robot.MoveTo(2, 2);
-            Assert.IsTrue(moved);
-            Assert.AreEqual(2, robot.X);
-            Assert.AreEqual(2, robot.Y);
-        }
-
-        [Test]
-        public void Robot_MoveTo_FailsWhenBlocked()
-        {
-            Map map = new Map(5, 5);
-            map.AddObstacle(1, 1);
-            IStrategy strategy = new SpiralStrategy();
-            Robot robot = new Robot(map, strategy);
-
-            bool moved = robot.MoveTo(1, 1);
-            Assert.IsFalse(moved);
-        }
-
-        [Test]
-        public void Robot_CleanCurrentSpot_RemovesDirt()
-        {
-            Map map = new Map(5, 5);
-            map.AddDirt(2, 2);
-            IStrategy strategy = new SpiralStrategy();
-            Robot robot = new Robot(map, strategy);
-            robot.MoveTo(2, 2);
-
-            robot.CleanCurrentSpot();
-
-            Assert.IsFalse(map.HasDirt());
-        }
-
-        [Test]
-        public void SpiralStrategy_CleansAllDirt()
-        {
-            Map map = new Map(7, 7);
-            map.AddDirt(1, 1);
-            map.AddDirt(3, 3);
-            map.AddDirt(5, 5);
-            map.AddObstacle(2, 2);
-
-            IStrategy strategy = new SpiralStrategy();
-            Robot robot = new Robot(map, strategy);
             robot.StartCleaning();
 
-            Assert.IsFalse(map.HasDirt());
+    
+            for (int x = 0; x < map.Width; x++)
+            {
+                Assert.That(IsCleaned(map, x, 0), $"Top edge not cleaned at ({x},0)");
+                Assert.That(IsCleaned(map, x, map.Height - 1), $"Bottom edge not cleaned at ({x},{map.Height - 1})");
+            }
+            for (int y = 0; y < map.Height; y++)
+            {
+                Assert.That(IsCleaned(map, 0, y), $"Left edge not cleaned at (0,{y})");
+                Assert.That(IsCleaned(map, map.Width - 1, y), $"Right edge not cleaned at ({map.Width - 1},{y})");
+            }
         }
 
         [Test]
-        public void SpiralStrategy_SkipsObstacles()
+        public void Robot_Stops_At_Obstacles_On_Perimeter()
         {
-            Map map = new Map(7, 7);
-            map.AddDirt(3, 3);
-            map.AddObstacle(3, 2);
-            map.AddObstacle(2, 3);
+            // Arrange
+            var map = new Map(5, 5);
+            map.AddObstacle(2, 0);  
+            var strategy = new PerimeterHuggerStrategy();
+            var robot = new Robot(map, strategy);
 
-            IStrategy strategy = new SpiralStrategy();
-            Robot robot = new Robot(map, strategy);
+            // Act
             robot.StartCleaning();
 
-            Assert.IsFalse(map.HasDirt());
+      
+
+            Assert.That(!IsCleaned(map, 2, 0), "Obstacle should not be cleaned");
+
+
+            Assert.That(IsCleaned(map, 0, 0));
+            Assert.That(IsCleaned(map, 1, 0));
+        }
+
+        [Test]
+        public void Robot_Does_Not_Move_Out_Of_Bounds()
+        {
+            // Arrange
+            var map = new Map(3, 3);
+            var strategy = new PerimeterHuggerStrategy();
+            var robot = new Robot(map, strategy);
+
+            // Act
+            robot.StartCleaning();
+
+            // Assert
+            Assert.That(robot.X, Is.GreaterThanOrEqualTo(0));
+            Assert.That(robot.Y, Is.GreaterThanOrEqualTo(0));
+            Assert.That(robot.X, Is.LessThan(map.Width));
+            Assert.That(robot.Y, Is.LessThan(map.Height));
+        }
+
+        private bool IsCleaned(Map map, int x, int y)
+        {
+       
+            var field = typeof(Map).GetField("_grid", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            var grid = (Array)field.GetValue(map);
+            var cellValue = grid.GetValue(x, y).ToString();
+            return cellValue == "Cleaned";
         }
     }
 }

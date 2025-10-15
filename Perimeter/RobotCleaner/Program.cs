@@ -36,7 +36,8 @@ namespace RobotCleaner
 
         public void Clean(int x, int y)
         {
-            if (IsInBounds(x, y)) _grid[x, y] = CellType.Cleaned;
+            if (IsInBounds(x, y) && _grid[x, y] == CellType.Dirt)
+                _grid[x, y] = CellType.Cleaned;
         }
 
         public void Display(int robotX, int robotY)
@@ -44,7 +45,7 @@ namespace RobotCleaner
             Console.Clear();
             Console.WriteLine("Vacuum cleaner robot simulation");
             Console.WriteLine("--------------------------------");
-            Console.WriteLine("Legends: #=Obstacles, D=Dirt, .=Empty, R=Robot, C=Cleaned");
+            Console.WriteLine("Legends: #=Obstacle, D=Dirt, R=Robot, C=Cleaned, .=Empty");
             for (int y = 0; y < Height; y++)
             {
                 for (int x = 0; x < Width; x++)
@@ -64,7 +65,7 @@ namespace RobotCleaner
                 }
                 Console.WriteLine();
             }
-            Thread.Sleep(100);
+            Thread.Sleep(70);
         }
     }
 
@@ -77,7 +78,6 @@ namespace RobotCleaner
     {
         private readonly Map _map;
         private readonly IStrategy _strategy;
-
         public int X { get; set; }
         public int Y { get; set; }
         public Map Map => _map;
@@ -86,27 +86,19 @@ namespace RobotCleaner
         {
             _map = map;
             _strategy = strategy;
-            X = 0;
-            Y = 0;
         }
 
-        public bool Move(int newX, int newY)
+        public bool MoveTo(int newX, int newY)
         {
-            if (!_map.IsInBounds(newX, newY))
-            {
-                return false;
-            }
 
-            if (_map.IsObstacle(newX, newY))
+            if (_map.IsInBounds(newX, newY))
             {
-
+                X = newX;
+                Y = newY;
+                _map.Display(X, Y);
                 return true;
             }
-
-            X = newX;
-            Y = newY;
-            _map.Display(X, Y);
-            return true;
+            return false;
         }
 
         public void CleanCurrentSpot()
@@ -124,59 +116,29 @@ namespace RobotCleaner
         }
     }
 
-    public class SpiralCleanStrategy : IStrategy
+    public class PerimeterHuggerStrategy : IStrategy
     {
         public void Clean(Robot robot)
         {
-            int minX = 0, minY = 0;
-            int maxX = robot.Map.Width - 1;
-            int maxY = robot.Map.Height - 1;
-
             robot.X = 0;
             robot.Y = 0;
             robot.Map.Display(robot.X, robot.Y);
+            robot.CleanCurrentSpot();
 
-            while (minX <= maxX && minY <= maxY)
-            {
+            while (robot.MoveTo(robot.X + 1, robot.Y))
+                robot.CleanCurrentSpot();
 
+            while (robot.MoveTo(robot.X, robot.Y + 1))
                 robot.CleanCurrentSpot();
 
 
-                for (int x = robot.X + 1; x <= maxX; x++)
-                {
-                    robot.Move(x, robot.Y);
-                    robot.CleanCurrentSpot();
-                }
-                minY++;
+            while (robot.MoveTo(robot.X - 1, robot.Y))
+                robot.CleanCurrentSpot();
 
-                if (minY > maxY) break;
+            while (robot.MoveTo(robot.X, robot.Y - 1))
+                robot.CleanCurrentSpot();
 
-                for (int y = robot.Y + 1; y <= maxY; y++)
-                {
-                    robot.Move(robot.X, y);
-                    robot.CleanCurrentSpot();
-                }
-                maxX--;
-
-                if (minX > maxX) break;
-
-
-                for (int x = robot.X - 1; x >= minX; x--)
-                {
-                    robot.Move(x, robot.Y);
-                    robot.CleanCurrentSpot();
-                }
-                maxY--;
-
-                if (minY > maxY) break;
-
-                for (int y = robot.Y - 1; y >= minY; y--)
-                {
-                    robot.Move(robot.X, y);
-                    robot.CleanCurrentSpot();
-                }
-                minX++;
-            }
+            robot.Map.Display(robot.X, robot.Y);
         }
     }
 
@@ -184,25 +146,31 @@ namespace RobotCleaner
     {
         public static void Main(string[] args)
         {
-            Map map = new Map(20, 10);
+            Console.WriteLine("Initialize robot");
 
-            map.AddDirt(2, 2);
-            map.AddDirt(5, 8);
-            map.AddDirt(12, 1);
-            map.AddDirt(7, 1);
-            map.AddDirt(1, 7);
-
-            map.AddObstacle(2, 3);
-            map.AddObstacle(5, 4);
-            map.AddObstacle(10, 1);
+            Map map = new Map(10, 10);
 
 
-            IStrategy strategy = new SpiralCleanStrategy();
+            map.AddDirt(3, 0);
+            map.AddDirt(7, 0);
+
+
+            map.AddObstacle(5, 0);
+
+            map.AddDirt(9, 4);
+
+
+            map.AddObstacle(0, 6);
+
+
+            map.AddDirt(2, 9);
+            map.AddDirt(8, 9);
+
+            IStrategy strategy = new PerimeterHuggerStrategy();
             Robot robot = new Robot(map, strategy);
             robot.StartCleaning();
 
             Console.WriteLine("Cleaning complete!");
-            Console.ReadLine();
         }
     }
 }

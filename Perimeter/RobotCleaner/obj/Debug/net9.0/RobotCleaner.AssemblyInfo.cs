@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RobotCleaner")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d04d704c61569489991b6d7a35523c2cd6ef592a")]
 [assembly: System.Reflection.AssemblyProductAttribute("RobotCleaner")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RobotCleaner")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
